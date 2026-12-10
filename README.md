@@ -51,7 +51,7 @@ meu-projeto-react-node/
 ### Clonar o repositório
 
 ```bash
-git clone https://github.com/maristelagatinhapreta-jpg/meu-projeto-react-node.git
+git clone https://github.com/Maristelacosta-jpg/meu-projeto-react-node.git
 ```
 
 ### Frontend
@@ -109,7 +109,7 @@ Durante o desenvolvimento foram praticados:
 **Maristela**
 
 GitHub:
-https://github.com/maristelagatinhapreta-jpg
+git clone https://github.com/Maristelacosta-jpg/meu-projeto-react-node.git
 
 ---
 
