@@ -1,49 +1,131 @@
-<div align="center">
+# Meu Projeto Full Stack
 
-# 🚀 Meu Projeto Full Stack — React + Node.js
+Aplicação full stack criada com React, Vite, Node.js e Express.
 
-**Aplicação Full Stack moderna em arquitetura monorepo, integrando frontend reativo em React + Vite com API REST em Node.js + Express e automação CI/CD.**
+[![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)](https://reactjs.org/)
+[![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Node.js](https://img.shields.io/badge/Node.js-339933?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-000000?style=flat-square&logo=express&logoColor=white)](https://expressjs.com/)
+[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=flat-square&logo=github-actions&logoColor=white)](https://github.com/features/actions)
 
-[![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB)](https://reactjs.org/)
-[![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Node.js](https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
-[![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
-[![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)](https://github.com/features/actions)
+## Sobre
 
-</div>
+O projeto possui duas partes independentes:
 
----
+- **Frontend:** interface em React executada pelo Vite.
+- **Backend:** API REST em Express que retorna o estado da aplicação.
+- **CI:** workflow do GitHub Actions para validar o frontend e o backend.
 
-## 📋 Sobre o Projeto
+A interface consulta `GET http://localhost:3000/api` e mostra a mensagem recebida do backend.
 
-Este repositório demonstra a construção e integração de uma aplicação Full Stack completa, separando claramente as responsabilidades entre interface do usuário, regras de negócio no servidor e validação contínua de código.
+## Tecnologias
 
-### ✨ Destaques da Arquitetura
-* **Comunicação Desacoplada:** Cliente HTTP centralizado (`frontend/src/api.js`) utilizando **Fetch API** e variáveis de ambiente do Vite (`VITE_API_URL`).
-* **Segurança & Configuração:** Gerenciamento de origens cruzadas com **CORS** e isolamento de credenciais via **Dotenv** (`.env`).
-* **Integração Contínua (CI):** Pipeline automatizado no **GitHub Actions** que valida dependências, build do frontend e execução do backend a cada alteração.
+- React 19
+- Vite
+- JavaScript
+- Node.js
+- Express
+- CORS
+- GitHub Actions
 
----
-
-## 🗂️ Estrutura de Pastas
+## Estrutura
 
 ```text
 meu-projeto-react-node/
-├── 📁 frontend/                # Aplicação cliente (React + Vite)
-│   ├── 📁 public/              # Arquivos estáticos e ícones
-│   ├── 📁 src/
-│   │   ├── 📄 api.js           # Cliente HTTP centralizado com tratamento de erros
-│   │   ├── 📄 App.jsx          # Componente principal da interface
-│   │   └── 📄 main.jsx         # Ponto de entrada do React
-│   ├── 📄 .env                 # Variáveis de ambiente locais (não versionado)
-│   └── 📄 package.json         # Dependências e scripts do frontend
-│
-├── 📁 backend/                 # Servidor e API REST (Node.js + Express)
-│   ├── 📄 server.js            # Configuração do Express, CORS e rotas da API
-│   └── 📄 package.json         # Dependências e scripts do servidor
-│
-├── 📁 .github/workflows/       # Esteira de CI/CD
-│   └── 📄 ci.yml               # Workflow de validação e build automatizado
-│
-├── 📄 .gitignore               # Arquivos ignorados pelo Git
-└── 📄 README.md                # Documentação do projeto
+├── backend/
+│   ├── package.json
+│   └── server.js
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
+├── .github/
+│   └── workflows/
+│       └── ci.yml
+└── README.md
+```
+
+## Pré-requisitos
+
+- Node.js 20 ou superior
+- npm
+
+## Executar localmente
+
+Instale as dependências e inicie o backend em um terminal:
+
+```bash
+cd backend
+npm install
+npm start
+```
+
+O backend ficará disponível em `http://localhost:3000`.
+
+Em outro terminal, instale as dependências e execute o frontend:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Abra o endereço informado pelo Vite, normalmente `http://localhost:5173`.
+
+## API
+
+### Verificar o backend
+
+```http
+GET /api
+```
+
+Exemplo de resposta:
+
+```json
+{
+  "status": "ok",
+  "mensagem": "Backend funcionando!"
+}
+```
+
+## Scripts
+
+### Frontend
+
+```bash
+npm run dev      # inicia o servidor de desenvolvimento
+npm run build    # gera a versão de produção em dist/
+npm run preview  # serve localmente o build de produção
+npm run lint     # executa a análise estática
+npm run deploy   # publica a pasta dist/ no GitHub Pages
+```
+
+### Backend
+
+```bash
+npm start  # inicia o servidor na porta 3000
+```
+
+## Build e validação
+
+Para compilar o frontend:
+
+```bash
+cd frontend
+npm run build
+```
+
+Para analisar o frontend:
+
+```bash
+cd frontend
+npm run lint
+```
+
+O workflow `.github/workflows/ci.yml` é executado em pushes e pull requests para a branch `main`. Ele valida as dependências e executa o build do frontend e a inicialização do backend.
